@@ -63,8 +63,17 @@ generates explanations for the recommendations.
 The recommendation system uses the following evaluation metrics:
 - Precision@K
 - Recall@K
+- The evaluation script is located in `backend/evaluations/evaluate_recommendations.py`.
+
+Data preprocessing and recommendation experiments are located in the `notebooks/` directory.
 
 ## Installation and Setup
+
+### Prerequisites
+- Python 3.12
+- Node.js and npm
+- Git
+- NRP API credentials
 
 ### Clone the Repository
 
@@ -78,14 +87,19 @@ cd CineMatch
 Python 3.12 is recommended.
 
 ```bash
-cd backend
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-pip install fastapi uvicorn pandas numpy scipy scikit-learn sqlalchemy sentence-transformers openai python-dotenv
+python -m pip install -r requirements.txt
 ```
 
-Create a `.env` file inside the backend folder:
+Create the environment configuration file:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+Open `backend/.env` and enter your NRP API credentials:
 
 ```env
 NRP_API_KEY=your_api_key
@@ -96,6 +110,7 @@ NRP_MODEL=qwen3
 Start the backend:
 
 ```bash
+cd backend
 python -m uvicorn app.main:app --reload
 ```
 
@@ -115,8 +130,8 @@ npm run dev
 
 Frontend: http://localhost:5173
 
-Keep both the frontend and backend running while using
-the application.
+Keep both the frontend and backend running while using the application.
+The first recommendation request may take longer because the sentence transformer model needs to download and initialize.
 
 ## Example Queries
 - Recommend a funny movie I can watch with my family.
